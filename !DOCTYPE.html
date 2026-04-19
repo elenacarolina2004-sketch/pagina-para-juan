@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Juan 💙</title>
+
+<style>
+body {
+    background: linear-gradient(to bottom, #ffd6e0, #fff);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 40px;
+}
+
+p {
+    font-size: 20px;
+    color: #333;
+}
+
+button {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background-color: #ff1f4b;
+}
+
+.mensaje {
+    display: none;
+    margin-top: 15px;
+    font-size: 20px;
+    color: #ff4d6d;
+}
+
+/* Corazones flotando */
+.corazon {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-800px);
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Para Juan 💙</h1>
+
+<p>
+Esta página es pequeña… pero lo que siento por ti no lo es 💖
+</p>
+
+<!-- BOTONES -->
+<button onclick="mostrar('m1')">💌 Ábreme 1</button>
+<button onclick="mostrar('m2')">💭 Ábreme 2</button>
+<button onclick="mostrar('m3')">🌙 Ábreme 3</button>
+<button onclick="mostrar('m4')">✨ Ábreme 4</button>
+<button onclick="mostrar('m5')">😳 No le des click</button>
+
+<!-- MENSAJES -->
+<p id="m1" class="mensaje">Me haces feliz incluso en los días normales 💕</p>
+<p id="m2" class="mensaje">Eres mi pensamiento favorito del día 💭</p>
+<p id="m3" class="mensaje">Si pudiera elegir, siempre te elegiría a ti 💙</p>
+<p id="m4" class="mensaje">Gracias por existir y coincidir conmigo ✨</p>
+<p id="m5" class="mensaje">Sabía que ibas a darle click 😏 Te amo 💖</p>
+
+<script>
+function mostrar(id) {
+    var mensaje = document.getElementById(id);
+    
+    if (mensaje.style.display === "none") {
+        mensaje.style.display = "block";
+    } else {
+        mensaje.style.display = "none";
+    }
+}
+
+/* Crear corazones */
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+    
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+    
+    document.body.appendChild(corazon);
+    
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
